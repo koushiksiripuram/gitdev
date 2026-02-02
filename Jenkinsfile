@@ -31,6 +31,7 @@ pipeline {
         stage('Build DEB using FPM') {
             steps {
                 sh '''
+                rm -f hello-java_1.0_amd64.deb
                 fpm -s dir -t deb \
                     -n hello-java \
                     -v 1.0 \
